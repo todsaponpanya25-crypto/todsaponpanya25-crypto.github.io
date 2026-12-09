@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เคมีพี่ไอซ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ส่วนหัว -->
+    <a class="site-header" href="index.html">
+      <span class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>
+      </span>
+      <span class="brand">เคมีพี่ไอซ์</span>
+    </a>
+
+    <!-- แถบเด่น: ชุดล่าสุด (JavaScript เติมชื่อชุดและลิงก์ให้) -->
+    <section class="hero">
+      <div class="tag" id="latest-tag">ชุดล่าสุด</div>
+      <h1>ฝึกทำข้อสอบเคมี ม.ปลาย ชุดใหม่ทุกเดือน</h1>
+      <p>ทำบนมือถือได้เลย ส่งคำตอบแล้วรู้คะแนนทันที พร้อมเฉลยละเอียดทุกข้อ</p>
+      <a class="btn btn-yellow" id="latest-link" href="#">เริ่มทำชุดล่าสุด</a>
+    </section>
+
+    <!-- เมนูเลือกชุดข้อสอบ -->
+    <section class="section">
+      <h2>เลือกชุดข้อสอบ</h2>
+      <p class="hint">เลือกเดือน แล้วเลือกรอบที่ต้องการ</p>
+      <div class="months" id="months" role="group" aria-label="เลือกเดือน"></div>
+      <div class="month-title" id="month-title"></div>
+      <div id="rounds"></div>
+    </section>
+
+    <!-- รู้จักพี่ไอซ์ -->
+    <section class="about">
+      <h2>รู้จักพี่ไอซ์</h2>
+      <div class="profile">
+        <img src="images/ice.jpg" alt="พี่ไอซ์ ทศพล ปัญญา">
+        <div>
+          <b>ทศพล ปัญญา</b>
+          <span>ติวเตอร์เคมี ม.ปลาย เชียงใหม่ สอนมาตั้งแต่ปี 2557</span>
+        </div>
+      </div>
+      <div class="chips">
+        <span>เคมี ม.ปลาย</span>
+        <span>เตรียมสอบเข้ามหาวิทยาลัย</span>
+        <span>A-Level เคมี (TCAS)</span>
+      </div>
+      <div>
+        <h3>การศึกษา</h3>
+        <ul>
+          <li>กำลังศึกษาปริญญาเอก สาขาสถิติประยุกต์ คณะวิทยาศาสตร์ มหาวิทยาลัยเชียงใหม่</li>
+          <li>ปริญญาโทและปริญญาตรี คณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</li>
+        </ul>
+      </div>
+      <div>
+        <h3>เคยติวให้นักเรียนจากโรงเรียน</h3>
+        <p>สันทรายวิทยาคม · สันป่ายางวิทยาคม · หางดงรัฐราษฎร์อุปถัมภ์ · เชียงใหม่คริสเตียน · จักรคำคณาทร (ห้องเตรียมแพทย์) · เชียงดาววิทยาคม · นวมินทราชูทิศ พายัพ</p>
+      </div>
+      <a class="btn btn-line" href="https://line.me/ti/p/lvjjrtxBkt" target="_blank" rel="noopener">สนใจเรียน ทักไลน์พี่ไอซ์</a>
+    </section>
+
+    <footer>เคมีพี่ไอซ์ · ติวเคมี ม.ปลาย</footer>
+  </div>
+
+  <script src="js/exams-list.js"></script>
+  <script>
+    // ===== สร้างเมนูจากรายการข้อสอบ =====
+    var list = window.EXAM_LIST;
+    var latest = list[list.length - 1];
+
+    // แถบเด่น ชี้ไปที่ชุดล่าสุด
+    document.getElementById('latest-tag').textContent =
+      'ชุดล่าสุด · ' + latest.month + ' ' + latest.year + ' รอบที่ ' + latest.round;
+    document.getElementById('latest-link').href = 'exam.html?set=' + latest.id;
+
+    // รวมรายชื่อเดือนที่มีข้อสอบ (ไม่ซ้ำ)
+    var months = [];
+    list.forEach(function (exam) {
+      var key = exam.year + '-' + exam.month;
+      if (!months.some(function (m) { return m.key === key; })) {
+        months.push({ key: key, short: exam.monthShort, name: exam.month, year: exam.year });
+      }
+    });
+
+    var monthsBox = document.getElementById('months');
+    var roundsBox = document.getElementById('rounds');
+    var titleBox = document.getElementById('month-title');
+
+    function showMonth(key) {
+      // ไฮไลต์ปุ่มเดือนที่เลือก
+      monthsBox.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.key === key ? 'true' : 'false');
+      });
+      var m = months.find(function (x) { return x.key === key; });
+      titleBox.textContent = m.name + ' ' + m.year;
+
+      // แสดงการ์ดของแต่ละรอบในเดือนนั้น
+      roundsBox.innerHTML = '';
+      list.filter(function (e) { return e.year + '-' + e.month === key; }).forEach(function (e) {
+        var a = document.createElement('a');
+        a.className = 'round-card';
+        a.href = 'exam.html?set=' + e.id;
+        a.innerHTML =
+          '<div class="round-no"><small>รอบ</small><b>' + e.round + '</b></div>' +
+          '<div class="round-info"><b>' + e.month + ' รอบที่ ' + e.round +
+          (e === latest ? '<span class="badge">ล่าสุด</span>' : '') + '</b>' +
+          '<span>' + e.title + ' · ' + e.count + ' ข้อ</span></div>' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+        roundsBox.appendChild(a);
+      });
+    }
+
+    months.forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'month-btn';
+      b.dataset.key = m.key;
+      b.textContent = m.short;
+      b.addEventListener('click', function () { showMonth(m.key); });
+      monthsBox.appendChild(b);
+    });
+
+    // เปิดมาครั้งแรก แสดงเดือนล่าสุด
+    showMonth(months[months.length - 1].key);
+  </script>
+</body>
+</html>

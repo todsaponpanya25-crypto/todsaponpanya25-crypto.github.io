@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทำข้อสอบ · เคมีพี่ไอซ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- แถบด้านบน: ชื่อชุด + ความคืบหน้า (ติดอยู่ด้านบนตอนเลื่อน) -->
+  <header class="exam-top">
+    <div class="page">
+      <div class="exam-head">
+        <a class="back" href="index.html" aria-label="กลับหน้าแรก">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <div>
+          <small id="exam-sub"></small>
+          <h1 id="exam-title">กำลังโหลด...</h1>
+        </div>
+      </div>
+      <div id="progress">
+        <div class="progress-text"><span id="progress-text"></span><span id="progress-pct"></span></div>
+        <div class="bar"><div id="progress-bar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ส่วนทำข้อสอบ -->
+    <form id="quiz">
+      <div id="questions"></div>
+      <div class="submit-area">
+        <p class="warn hidden" id="warn"></p>
+        <button class="btn btn-green" type="submit" id="submit">ส่งคำตอบ</button>
+      </div>
+    </form>
+
+    <!-- ส่วนคะแนนและเฉลย (ซ่อนไว้จนกว่าจะส่งคำตอบ) -->
+    <section id="result" class="hidden">
+      <div class="score-box">
+        <p id="result-sub"></p>
+        <div class="big" id="score"></div>
+        <p id="score-msg"></p>
+      </div>
+      <h2 style="margin: 24px 0 0; font-size: 19px;">เฉลยรายข้อ</h2>
+      <div id="reviews"></div>
+      <div class="submit-area">
+        <button class="btn btn-green" type="button" id="retry">ทำอีกครั้ง</button>
+        <a class="btn btn-outline" href="index.html">กลับหน้าแรก</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/exams-list.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>
