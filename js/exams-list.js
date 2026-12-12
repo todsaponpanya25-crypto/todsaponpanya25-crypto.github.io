@@ -3,5 +3,7 @@
 // เรียงจากเก่าไปใหม่ ชุดสุดท้ายจะถูกแสดงเป็น "ชุดล่าสุด" บนหน้าแรก
 window.EXAM_LIST = [
   { id: '2569-06-1', month: 'มิถุนายน', monthShort: 'มิ.ย.', year: '2569', round: 1, title: 'แนวข้อสอบ ทอ.', count: 10 },
-  { id: '2569-06-2', month: 'มิถุนายน', monthShort: 'มิ.ย.', year: '2569', round: 2, title: 'แนวข้อสอบ จปร.', count: 20 }
+  { id: '2569-06-2', month: 'มิถุนายน', monthShort: 'มิ.ย.', year: '2569', round: 2, title: 'แนวข้อสอบ จปร.', count: 20 },
+  { id: '2569-07-1', month: 'กรกฎาคม', monthShort: 'ก.ค.', year: '2569', round: 1, title: 'อะตอมและพันธะไอออนิก', count: 10 },
+  { id: '2569-07-2', month: 'กรกฎาคม', monthShort: 'ก.ค.', year: '2569', round: 2, title: 'อะตอม พันธะไอออนิกและโคเวเลนต์', count: 14 }
 ];
