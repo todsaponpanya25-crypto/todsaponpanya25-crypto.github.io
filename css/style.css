@@ -157,3 +157,6 @@ footer { margin-top: 32px; padding: 20px; text-align: center; font-size: 13px; c
 .review.is-wrong .explain { background: var(--wrong-soft); }
 
 .hidden { display: none !important; }
+
+/* คำใบ้หรือที่มาของโจทย์ เช่น [A-69] · หาตัวหมดก่อนทำนะจ๊ะ */
+.q-text small.hint { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; color: var(--muted); }

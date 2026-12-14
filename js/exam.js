@@ -8,7 +8,8 @@ function nuc(mass, z, sym, charge) {
 // ===== หน้าทำข้อสอบ =====
 // อ่านว่าต้องเปิดชุดไหนจากลิงก์ เช่น exam.html?set=2569-06-1
 var setId = new URLSearchParams(location.search).get('set');
-var info = window.EXAM_LIST.find(function (e) { return e.id === setId; });
+var info = window.EXAM_LIST.find(function (e) { return e.id === setId; }) ||
+  (window.TOPIC_LIST || []).find(function (e) { return e.id === setId; });
 
 if (!info) {
   document.getElementById('exam-title').textContent = 'ไม่พบข้อสอบชุดนี้';
@@ -25,9 +26,10 @@ if (!info) {
 function start() {
   var exam = window.EXAM;
   var questions = exam.questions;
-  var subText = info.month + ' ' + info.year + ' · รอบที่ ' + info.round;
+  // ชุดรายเดือนแสดง เดือน ปี รอบ ส่วนชุดตามบทแสดงคำว่า ชุดฝึกตามบท
+  var subText = info.month ? info.month + ' ' + info.year + ' · รอบที่ ' + info.round : 'ชุดฝึกตามบท';
 
-  document.title = info.month + ' รอบที่ ' + info.round + ' · เคมีพี่ไอซ์';
+  document.title = (info.month ? info.month + ' รอบที่ ' + info.round : info.title) + ' · เคมีพี่ไอซ์';
   document.getElementById('exam-sub').textContent = subText;
   document.getElementById('exam-title').textContent = info.title;
 
