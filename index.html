@@ -50,6 +50,13 @@
       <div id="topics"></div>
     </section>
 
+    <!-- คลังเอกสาร (JavaScript สร้างการ์ดจาก DOC_LIST ใน js/docs-list.js) -->
+    <section class="section">
+      <h2>คลังเอกสาร</h2>
+      <p class="hint">ดาวน์โหลดหรือเปิดอ่านได้เลย</p>
+      <div id="docs"></div>
+    </section>
+
     <!-- รู้จักพี่ไอซ์ -->
     <section class="about">
       <h2>รู้จักพี่ไอซ์</h2>
@@ -83,6 +90,7 @@
   </div>
 
   <script src="js/exams-list.js"></script>
+  <script src="js/docs-list.js"></script>
   <script>
     // ===== สร้างเมนูจากรายการข้อสอบ =====
     var list = window.EXAM_LIST;
@@ -154,6 +162,21 @@
         '<div class="round-info"><b>' + t.title + '</b><span>' + t.detail + ' · ' + t.count + ' ข้อ</span></div>' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
       topicsBox.appendChild(a);
+    });
+
+    // ===== การ์ดคลังเอกสาร (เปิดในแท็บใหม่) =====
+    var docsBox = document.getElementById('docs');
+    (window.DOC_LIST || []).forEach(function (d) {
+      var a = document.createElement('a');
+      a.className = 'round-card';
+      a.href = d.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML =
+        '<div class="round-no"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg></div>' +
+        '<div class="round-info"><b>' + d.title + '</b><span>' + d.detail + '</span></div>' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52635F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+      docsBox.appendChild(a);
     });
   </script>
 </body>
