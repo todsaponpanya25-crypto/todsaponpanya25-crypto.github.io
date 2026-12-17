@@ -160,3 +160,33 @@ footer { margin-top: 32px; padding: 20px; text-align: center; font-size: 13px; c
 
 /* คำใบ้หรือที่มาของโจทย์ เช่น [A-69] · หาตัวหมดก่อนทำนะจ๊ะ */
 .q-text small.hint { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; color: var(--muted); }
+
+/* ===== หน้าสูตรเคมี ===== */
+.chapter-nav { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; }
+.chapter-nav a {
+  flex-shrink: 0; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+  font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; background: var(--card);
+}
+.chapter-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.chapter { scroll-margin-top: 130px; margin-top: 28px; }
+.chapter h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.chapter h2 span { display: block; font-size: 14px; color: var(--accent); }
+
+.formula-card { margin-top: 14px; padding: 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.formula-card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.formula { padding: 14px; border-radius: 12px; background: var(--accent-soft); text-align: center; font-size: 19px; font-weight: 600; overflow-x: auto; }
+.vars { margin: 12px 0 0; padding-left: 20px; font-size: 15px; }
+.note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--wrong-soft); font-size: 15px; }
+.example { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 15px; }
+.example details { margin-top: 8px; }
+.example summary { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; }
+.example summary::-webkit-details-marker { display: none; }
+.example ol { margin: 10px 0 0; padding-left: 22px; }
+
+/* เศษส่วน: ตัวบนอยู่เหนือเส้น ตัวล่างอยู่ใต้เส้น */
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.25; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+
+/* ปุ่มไปหน้าสูตรในหน้าแรก */
+.formula-link { margin-top: 16px; }

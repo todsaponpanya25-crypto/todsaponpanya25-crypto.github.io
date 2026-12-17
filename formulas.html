@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สูตรเคมี บทที่ 1–7 · เคมีพี่ไอซ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- แถบด้านบน: ปุ่มกลับ + ปุ่มเลือกบท (ติดอยู่ด้านบนตอนเลื่อน) -->
+  <header class="exam-top">
+    <div class="page">
+      <div class="exam-head">
+        <a class="back" href="index.html" aria-label="กลับหน้าแรก">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <div>
+          <small>เคมีพี่ไอซ์</small>
+          <h1>สูตรเคมี บทที่ 1–7</h1>
+        </div>
+      </div>
+      <nav class="chapter-nav" id="chapter-nav" aria-label="เลือกบท"></nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="hint" style="margin-top: 16px;">แต่ละสูตรมีโจทย์ตัวอย่าง ลองคิดเองก่อน แล้วค่อยกด "ดูวิธีทำ"</p>
+    <div id="chapters"></div>
+    <footer>เคมีพี่ไอซ์ · ติวเคมี ม.ปลาย</footer>
+  </main>
+
+  <script>
+    // ตัวช่วยเขียนเศษส่วน ใช้ในไฟล์ data/formulas.js
+    function frac(top, bottom) {
+      return '<span class="frac"><span>' + top + '</span><span>' + bottom + '</span></span>';
+    }
+  </script>
+  <script src="data/formulas.js"></script>
+  <script>
+    var nav = document.getElementById('chapter-nav');
+    var box = document.getElementById('chapters');
+
+    window.FORMULAS.forEach(function (chapter) {
+      // ปุ่มบทในแถบด้านบน
+      var link = document.createElement('a');
+      link.href = '#ch' + chapter.ch;
+      link.textContent = 'บท ' + chapter.ch;
+      nav.appendChild(link);
+
+      // หัวข้อบท
+      var sec = document.createElement('section');
+      sec.className = 'chapter';
+      sec.id = 'ch' + chapter.ch;
+      var html = '<h2><span>บทที่ ' + chapter.ch + '</span>' + chapter.title + '</h2>';
+
+      // การ์ดสูตร
+      chapter.items.forEach(function (f) {
+        html += '<article class="formula-card">' +
+          '<h3>' + f.name + '</h3>' +
+          '<div class="formula">' + f.formula + '</div>' +
+          '<ul class="vars">' + f.vars.map(function (v) { return '<li>' + v + '</li>'; }).join('') + '</ul>' +
+          (f.note ? '<p class="note"><b>ระวัง:</b> ' + f.note + '</p>' : '') +
+          '<div class="example"><b>ตัวอย่าง:</b> ' + f.example.q +
+          '<details><summary>ดูวิธีทำ</summary><ol>' +
+          f.example.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+          '</ol></details></div>' +
+          '</article>';
+      });
+      sec.innerHTML = html;
+      box.appendChild(sec);
+    });
+  </script>
+</body>
+</html>
